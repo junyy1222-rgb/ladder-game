@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사다리타기 게임</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🪜 사다리타기 게임</h1>
+  </header>
+
+  <main>
+    <!-- 1단계: 인원수 입력 -->
+    <section class="card" id="setup">
+      <h2>1. 참여자 인원수</h2>
+      <div class="row">
+        <input type="number" id="count" min="{{ min_players }}" max="{{ max_players }}" value="3">
+        <button id="makeInputs">이름 입력칸 만들기</button>
+      </div>
+      <p class="hint">{{ min_players }}~{{ max_players }}명까지 입력할 수 있습니다.</p>
+    </section>
+
+    <!-- 2단계: 이름/결과 입력 -->
+    <section class="card hidden" id="inputs">
+      <h2>2. 참여자 이름과 결과</h2>
+      <p class="hint">결과는 비워 두면 "결과1, 결과2..."로 자동 입력됩니다.</p>
+      <div class="input-grid">
+        <div>
+          <h3>참여자 이름</h3>
+          <div id="nameFields"></div>
+        </div>
+        <div>
+          <h3>결과 (당첨 내용)</h3>
+          <div id="resultFields"></div>
+        </div>
+      </div>
+      <button id="startBtn" class="primary">사다리 타기 시작!</button>
+      <p id="errorMsg" class="error"></p>
+    </section>
+
+    <!-- 3단계: 사다리 -->
+    <section class="card hidden" id="ladderSection">
+      <h2>3. 사다리</h2>
+      <p class="hint" id="statusMsg"></p>
+      <div class="ladder-wrap">
+        <svg id="ladder" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <button id="resetBtn">다시 하기</button>
+    </section>
+  </main>
+
+  <!-- 최종 결과 팝업 -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h2 id="modalTitle">🎉 최종 결정 🎉</h2>
+      <ul id="finalList"></ul>
+      <button id="closeModal" class="primary">확인</button>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
